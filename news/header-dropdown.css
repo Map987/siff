@@ -1,0 +1,390 @@
+/* ==========================================================================
+   SIFF 主站导航 · 下拉大菜单（桌面端 .main-header）
+   暖白宣纸底 + 金线 + 红毯式栏目高亮；移动端 .mobile-header 不受影响
+   ========================================================================== */
+
+.main-header {
+  position: relative;
+  /* 始终由内容撑高：面板展开/收起的过渡才能连贯，不会被裁断 */
+  height: auto;
+  /* 面板底色常驻，收起过程中不会闪白（顶部 80px 由 .header-title-bg 覆盖） */
+  background-image:
+    radial-gradient(70% 60% at 88% 100%, rgba(193, 160, 117, .16) 0%, rgba(193, 160, 117, 0) 62%),
+    linear-gradient(180deg, #fbf8f3 0%, #f8f3ec 55%, #f2ebdf 100%);
+  transition: box-shadow .4s ease;
+}
+
+/* 栏目随面板高度拉伸，红毯高亮才能贯穿到底 */
+.main-header .header-title {
+  align-items: stretch;
+}
+
+/* ---------- 下拉面板 ---------- */
+.main-header:has(.header-title-item:not(.header-search):hover) {
+  /* 高度由最高的栏目内容撑开，避免长栏目被裁切 */
+  height: auto;
+  box-shadow: 0 22px 46px rgba(74, 32, 24, .16), inset 0 10px 18px -16px rgba(74, 32, 24, .45),
+    inset 0 -1px 0 rgba(193, 160, 117, .5);
+}
+
+/* 面板顶部金线 */
+.main-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 79px;
+  height: 2px;
+  z-index: 102;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, rgba(193, 160, 117, 0) 0%, #c1a075 14%, #eddcb9 50%, #c1a075 86%, rgba(193, 160, 117, 0) 100%);
+  opacity: 0;
+  transform: scaleX(.55);
+  transition: opacity .35s ease, transform .5s cubic-bezier(.22, .61, .36, 1);
+}
+
+.main-header:has(.header-title-item:not(.header-search):hover)::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* 右下角品牌水印：只在足够宽的屏幕上出现，避免压到栏目文字 */
+.main-header::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  bottom: 12px;
+  width: 150px;
+  height: 56px;
+  z-index: 1;
+  pointer-events: none;
+  background: url("../images/logo.png") no-repeat right bottom / contain;
+  opacity: 0;
+  transition: opacity .55s ease .1s;
+}
+
+.main-header:has(.header-title-item:not(.header-search):hover)::after {
+  opacity: .06;
+}
+
+@media only screen and (max-width: 1600px) {
+  .main-header::after {
+    display: none;
+  }
+}
+
+/* ---------- 顶部栏目标题 ---------- */
+.main-header .header-title-item {
+  position: relative;
+}
+
+.main-header .header-title-item-needcolor {
+  position: relative;
+  transition: background-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+
+.main-header .header-title-text {
+  position: relative;
+  letter-spacing: .4px;
+  transition: color .3s ease;
+}
+
+/* 标题下金色短线 */
+.main-header .header-title-item-needcolor .header-title-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 15px;
+  width: 0;
+  height: 2px;
+  background-image: linear-gradient(90deg, #f0d9ab 0%, #c1a075 100%);
+  transition: width .38s cubic-bezier(.22, .61, .36, 1);
+}
+
+.main-header .header-title-item-needcolor:hover .header-title-text::after {
+  width: 34px;
+}
+
+/* 悬停栏目：红毯色渐层 + 金色描边 */
+.main-header .header-title-item-needcolor:hover {
+  background-color: transparent;
+  background-image:
+    radial-gradient(130% 55% at 50% 0%, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #c12c22 0%, #a91e17 46%, #85140f 100%);
+  color: #fff;
+  box-shadow: inset 1px 0 0 rgba(233, 203, 158, .55), inset -1px 0 0 rgba(233, 203, 158, .55);
+}
+
+/* 未悬停栏目在面板展开时弱化，聚焦当前栏目 */
+.main-header:has(.header-title-item:not(.header-search):hover) .header-title-item-needcolor:not(:hover) .header-title-text {
+  color: #5a5148;
+}
+
+/* 栏目竖向分隔线 */
+.main-header .header-title-item-needcolor + .header-title-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 80px;
+  bottom: 0;
+  width: 1px;
+  background-image: linear-gradient(180deg, rgba(120, 84, 60, .16) 0%, rgba(120, 84, 60, .05) 70%, rgba(120, 84, 60, 0) 100%);
+  pointer-events: none;
+}
+
+.main-header .header-title-item-needcolor:hover::before,
+.main-header .header-title-item-needcolor:hover + .header-title-item::before {
+  opacity: 0;
+}
+
+/* ---------- 下拉容器 ---------- */
+.main-header .header-sub {
+  transition: max-height .45s cubic-bezier(.22, .61, .36, 1), opacity .32s ease,
+    transform .45s cubic-bezier(.22, .61, .36, 1), visibility 0s linear .45s;
+}
+
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub {
+  /* 上限只为过渡动画服务：实际高度仍由条目内容决定（英文最长栏目约 490px） */
+  max-height: 640px;
+  transition: max-height .5s cubic-bezier(.22, .61, .36, 1), opacity .3s ease .08s,
+    transform .5s cubic-bezier(.22, .61, .36, 1), visibility 0s;
+}
+
+/* ---------- 下拉条目 ---------- */
+.main-header .header-sub-item {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .28s ease, transform .34s cubic-bezier(.22, .61, .36, 1);
+  transition-delay: 0s;
+}
+
+.main-header .header-sub-item:first-child {
+  margin-top: 28px;
+}
+
+.main-header .header-sub-item:last-child {
+  margin-bottom: 34px;
+}
+
+.main-header .header-sub-item a,
+.main-header .header-sub-item a:link,
+.main-header .header-sub-item a:visited,
+.main-header .header-sub-item a:active {
+  position: relative;
+  display: block;
+  padding: 7px 0 7px 16px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: .3px;
+  color: #4b433d;
+  transition: color .25s ease, transform .25s ease;
+}
+
+/* 悬停时出现的金色导引短线 */
+.main-header .header-sub-item a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 1px;
+  margin-top: -.5px;
+  background-color: #c1a075;
+  opacity: 0;
+  transform: scaleX(.3);
+  transform-origin: left center;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.main-header .header-sub-item a:hover {
+  color: #b9271f;
+  transform: translateX(4px);
+}
+
+.main-header .header-sub-item a:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* 当前高亮栏目内的条目 */
+.main-header .header-title-item-needcolor:hover .header-sub-item a,
+.main-header .header-title-item-needcolor:hover .header-sub-item a:link,
+.main-header .header-title-item-needcolor:hover .header-sub-item a:visited,
+.main-header .header-title-item-needcolor:hover .header-sub-item a:active {
+  color: #fff;
+}
+
+.main-header .header-title-item-needcolor:hover .header-sub-item a:hover {
+  color: #f4dcae;
+}
+
+.main-header .header-title-item-needcolor:hover .header-sub-item a::before {
+  background-color: #f4dcae;
+}
+
+/* ---------- 逐条淡入，节奏收紧 ---------- */
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(1) { transition-delay: .04s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(2) { transition-delay: .08s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(3) { transition-delay: .12s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(4) { transition-delay: .16s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(5) { transition-delay: .2s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(6) { transition-delay: .24s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(7) { transition-delay: .28s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(8) { transition-delay: .32s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(9) { transition-delay: .36s; }
+.main-header:has(.header-title-item:not(.header-search):hover) .header-sub-item:nth-child(10) { transition-delay: .4s; }
+
+/* 英文长栏目名（International Panorama / International Film & TV Market）按词换行，
+   避免标题之间互相挤压 */
+.main-header .header-title-text {
+  white-space: normal;
+  line-height: 1.25;
+}
+
+/* 「国际影视市场」栏目名较长，给它更多列宽，保证最多两行 */
+.main-header .header-title-item-wide {
+  flex: 1.35;
+}
+
+/* ==========================================================================
+   最顶部快速访问工具条（.header-top-bar）
+   结构：.main-nav > .header-top-bar + .main-header（或 .mobile-header）
+   .main-nav 是 position:fixed，不占文档流，所以由 .main-nav-bar 用 padding
+   补出同高的占位，页面内容才不会被工具条盖住。
+   ========================================================================== */
+
+.main-nav-bar {
+  --header-top-h: 40px;
+  padding-top: var(--header-top-h);
+}
+
+.header-top-bar {
+  /* 移动端的 .header-title-bg（absolute, z-index:100）会从 .main-nav 顶部往下铺，
+     把工具条盖住；这里抬高一层，保证工具条始终可见 */
+  position: relative;
+  z-index: 101;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--header-top-h);
+  padding: 0 60px;
+  /* 默认白底，用一条浅灰细线与 navbar 分层，避免看起来像导航的一部分；
+     菜单展开时也保持白底，不随下拉面板变色 */
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, .12);
+}
+
+.header-top-menu {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header-top-menu > li {
+  margin: 0;
+  padding: 0;
+}
+
+.header-top-menu a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  color: rgba(64, 56, 48, .78);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: .4px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .3s ease;
+}
+
+.header-top-menu a:link,
+.header-top-menu a:visited {
+  color: rgba(64, 56, 48, .78);
+}
+
+.header-top-menu a:hover,
+.header-top-menu a:focus-visible {
+  color: #a91e17;
+  text-decoration: none;
+}
+
+/* 窄屏：紧凑版，一整条可横向滑动 */
+@media only screen and (max-width: 1200px) {
+  .main-nav-bar {
+    --header-top-h: 34px;
+  }
+
+  .header-top-bar {
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .header-top-menu {
+    width: 100%;
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .header-top-menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header-top-menu > li {
+    flex: 0 0 auto;
+  }
+
+  .header-top-menu a {
+    padding: 0 14px;
+    font-size: 12px;
+    line-height: var(--header-top-h);
+  }
+}
+
+/* ==========================================================================
+   导航下沿的 1px 灰线（与顶部工具条同色）
+   注意：不能画在 .main-header 上——它的 .header-title-bg（z-index:100）会盖住
+   inset 阴影；改画在 z-index:101 的 .header-title 上才可见。
+   下拉展开时隐去，交给 .main-header:has(...) 在面板底部画金色线。
+   ========================================================================== */
+
+.main-header .header-title,
+.mobile-header .header-title {
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .12);
+}
+
+.main-header:has(.header-title-item:not(.header-search):hover) .header-title {
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   搜索图标 + 中/EN 语言切换靠右（与电视节导航一致）
+   .header-title 自身有 20px 右内边距，这里再补 10px，合计距屏幕右沿 30px
+   搜索块带内联 style="width:120px;padding:0"，故需 !important 覆盖
+   ========================================================================== */
+
+.main-header .header-title > .header-search {
+  padding: 0 10px 0 0 !important;
+}
+
+.main-header .header-title > .header-search .header-title-text {
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   临时隐藏主导航中的栏目 / 子项（如「注册·申报」「排片表」「网上新闻中心」）
+   恢复：删掉各 header.html 里对应容器上的 is-nav-hidden 类即可
+   ========================================================================== */
+
+.header-title-item.is-nav-hidden,
+.header-sub-item.is-nav-hidden {
+  display: none !important;
+}

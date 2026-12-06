@@ -1,8 +1,23 @@
 @charset "utf-8";
 /* CSS Document */
+
+/* 正文 Inter：OFL 开源、可免费商用；自托管 latin 子集可变字体 woff2（约 47KB），
+   font-display: swap，不依赖 Google Fonts CDN，大陆访问稳定。
+   三个字重文件内容一致（MD5 相同），合并为一条 font-weight: 400 700，
+   浏览器只下载一次即可覆盖 400/500/700。
+   拉丁字体在前、中日韩回退在后：英文由 Inter 负责，中文仍落回苹方/雅黑。 */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../../fonts/inter/inter-latin-400.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 html {overflow-y:scroll;}
 *{ box-sizing: border-box;}
-body {margin:0; padding:0; font-family: 'Microsoft Yahei', 'PingFang SC', 'Avenir', 'Segoe UI', 'Hiragino Sans GB', STHeiti, 'Microsoft Sans Serif', 'WenQuanYi Micro Hei', sans-serif; font-size: 14px; background:#fff; text-align:center; color: #fff; min-width: 1280px; overflow-x:hidden ; -webkit-text-size-adjust:100%}
+body {margin:0; padding:0; font-family: 'Inter', 'Helvetica Neue', 'Arial', 'PingFang SC', 'Microsoft Yahei', 'Noto Sans SC', 'Hiragino Sans GB', 'WenQuanYi Micro Hei', sans-serif; font-size: 14px; background:#fff; text-align:center; color: #fff; min-width: 1280px; overflow-x:hidden ; -webkit-text-size-adjust:100%}
 div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,blockquote,p,img{padding:0; margin:0; border:0;}
 table,td,tr,th{font-size:12px;}
 ol,ul {list-style:none;}
@@ -76,49 +91,6 @@ ul.popNav1-list li li{ width: 120px; padding: 8px 0 8px 23px;}
 .footer .footerSear .footerShare ul li.l1{ width: 152px; margin-right:34px; background: url(../images/siff_share.png) no-repeat;  background-position: 0 0;}
 .footer .footerSear  .other{border-top: 1px solid #c1a075;text-align: left;padding-top: 20px;margin-top: 20px;}
 .footer .footerSear  .other a{ display: inline-block; font-size: 16px; margin-right: 40px;}
-/*--底部版权--*/
-.copyRightBox{ padding: 0; padding-top: 2px; line-height: 20px; font-size:14px;padding-bottom: 80px;background-color: #dcdcdc;}
-.copyRightBox .copyRight{ font-size: 12px; text-align: center;}
-.copyRightBox .box{margin-bottom: 0; margin-top: 25px;display: flex;flex-direction: row; justify-content: space-between;align-items: center}
-.copyRightBox .box>div{
-    display: inline;
-}
-.copyRightBox .linkarea{
-    flex: 1;
-}
-.copyRightBox .linkarea>a{
-    margin-right: 20px;
-}
-.copyRightBox a:hover{
-    color: #b9271e;
-}
-.copyRightBox .linkarea>a>img{
-    width: 6px;
-    height: 12px;
-    margin-top: 4px;
-}
-.copyRightBox .iconarea>a>img{
-    width: 20px;
-}
-.copyRightBox .iconarea:hover>a{
-    color: black;
-}
-.copyRightBox .lsarea{
-    margin-left: 40px;
-}
-.copyRightBox .copyright{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
-}
-.copyRightBox .copyright a{
-    color: #000;
-}
-.copyRightBox .copyright>div{
-    margin: 0 20px;
-}
 
 /*--friendLink--*/
 .friendLink{ padding-top: 10px;}
