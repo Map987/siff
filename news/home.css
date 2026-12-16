@@ -446,16 +446,8 @@ body.home {
     object-fit: cover;
 }
 
-/* 右栏 6 行的高度定这一段的高度：左栏大图按 16:9 起算后吃掉（或让出）差值，
-   两栏底边才对得齐；文章不足 6 条时图也不会被压扁 */
-@media (min-width: 1200px) {
-    .rd-news-lead .rd-ph,
-    .rd-news-lead img {
-        flex: 1 1 auto;
-        min-height: 0;
-    }
-}
-
+/* 大图始终按 16:9 比例完整显示，不再随右栏高度拉伸：
+   1200–1600px 时右栏 6 行往往比 16:9 大图高，拉伸会让 object-fit: cover 裁掉图片左右两侧 */
 .rd-news-lead .rd-cap {
     margin-top: 18px;
 }
